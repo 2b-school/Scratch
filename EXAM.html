@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐱 اختبار اسكراتش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <div id="name-page" class="name-page active">
+            <h1><i class="fas fa-laptop"></i> اختبار كورس Scratch</h1>
+            <div class="school-info">
+                <p><i class="fas fa-user-graduate"></i>اختبار كورس Scratch</p>
+                <p><i class="fas fa-question-circle"></i> عدد الأسئلة: 20 سؤال</p>
+                <p><i class="fas fa-star"></i> الدرجة الكاملة: 20</p>
+            </div>
+            <div class="name-input">
+                <p><i class="fas fa-user"></i> اكتب اسمك لتبدأ الامتحان:</p>
+                <div class="input-group">
+                    <input type="text" id="studentName" placeholder="اسمك الثلاثي هنا" onkeypress="if(event.key === 'Enter') startQuiz()">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+            </div>
+            <button id="startQuiz" class="btn btn-primary btn-lg btn-center">
+                <i class="fas fa-play"></i> ابدأ الامتحان
+            </button>
+        </div>
+        <div id="quiz-page" class="quiz-page">
+            <h1><i class="fas fa-laptop"></i> اختبار برنامج اسكراتش</h1>
+            <div class="school-info">
+                <p><i class="fas fa-user"></i> الطالب: <span id="displayName"></span></p>
+                <p><i class="fas fa-book-open"></i> إعداد: م. محمد بسيوني – 2B-SCHOOL</p>
+                <p><i class="fas fa-question-circle"></i> الأسئلة: <span id="progressText">0/20</span></p>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div id="quiz">
+                 <h2><i class="fas fa-check-circle"></i> أولًا: صح أو خطأ</h2>
+            
+            <div class="question" data-answer="true">
+                <div class="question-number">1</div>
+                <p>برنامج Scratch يُستخدم لعمل ألعاب بسيطة ورسوم متحركة.</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: صح (✔)
+                </div>
+            </div>
+            
+            <div class="question" data-answer="true">
+                <div class="question-number">2</div>
+                <p>لتغيير اللغة إلى العربية نضغط على علامة الكرة الأرضية.</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: صح (✔)
+                </div>
+            </div>
+            
+            <div class="question" data-answer="true">
+                <div class="question-number">3</div>
+                <p>يمكن تغيير لون الكائن من تبويب "المظاهر".</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: صح (✔)
+                </div>
+            </div>
+            
+            <div class="question" data-answer="true">
+                <div class="question-number">4</div>
+                <p>عند الضغط على العلم الأخضر يبدأ المشروع.</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q4" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: صح (✔)
+                </div>
+            </div>
+            
+            <div class="question" data-answer="false">
+                <div class="question-number">5</div>
+                <p>لا يمكن تحريك الكائن لأعلى أو لأسفل داخل Scratch.</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q5" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: خطأ (✘) - يمكن تحريك الكائن في جميع الاتجاهات
+                </div>
+            </div>
+            
+            <div class="question" data-answer="true">
+                <div class="question-number">6</div>
+                <p>يمكن إضافة خلفية (صورة) للمسرح.</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q6" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: صح (✔)
+                </div>
+            </div>
+            
+            <div class="question" data-answer="true">
+                <div class="question-number">7</div>
+                <p>البلوكات الزرقاء تستخدم لتحريك الكائن.</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q7" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: خطأ (✘) - البلوكات الزرقاء خاصة بالحركة
+                </div>
+            </div>
+            
+            <div class="question" data-answer="false">
+                <div class="question-number">8</div>
+                <p>لا يمكن تسجيل صوت في Scratch.</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q8" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: خطأ (✘) - يمكن تسجيل الأصوات بسهولة
+                </div>
+            </div>
+            
+            <div class="question" data-answer="true">
+                <div class="question-number">9</div>
+                <p>البلوكات الصفراء تستخدم للتكرار (التحكم).</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q9" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: صح (✔)
+                </div>
+            </div>
+            
+            <div class="question" data-answer="true">
+                <div class="question-number">10</div>
+                <p>يمكن تغيير حجم الكائن من داخل Scratch.</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q10" value="true">
+                        <span class="option-label">صح</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="false">
+                        <span class="option-label">خطأ</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: صح (✔)
+                </div>
+            </div>
+        </div>
+
+        <div class="exam-section">
+            <h2><i class="fas fa-list-alt"></i> ثانيًا: اختيار من متعدد</h2>
+            
+            <div class="question" id="q11" data-answer="a">
+                <div class="question-number">11</div>
+                <p>لتغيير لغة البرنامج نضغط على:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q11" value="a">
+                        <span class="option-label">أ) علامة الكرة الأرضية</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q11" value="b">
+                        <span class="option-label">ب) زر الصوت</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q11" value="c">
+                        <span class="option-label">ج) زر الخلفية</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: أ) علامة الكرة الأرضية
+                </div>
+            </div>
+            
+            <div class="question" id="q12" data-answer="a">
+                <div class="question-number">12</div>
+                <p>لتغيير لون الكائن نستخدم:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q12" value="a">
+                        <span class="option-label">أ) المظاهر</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q12" value="b">
+                        <span class="option-label">ب) الأصوات</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q12" value="c">
+                        <span class="option-label">ج) التحكم</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: أ) المظاهر
+                </div>
+            </div>
+            
+            <div class="question" id="q13" data-answer="a">
+                <div class="question-number">13</div>
+                <p>لتحريك الكائن لأعلى نستخدم:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q13" value="a">
+                        <span class="option-label">أ) تحرك 10 خطوات</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q13" value="b">
+                        <span class="option-label">ب) غير اللون</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q13" value="c">
+                        <span class="option-label">ج) تحرك -10 خطوات</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: أ) تحرك 10 خطوات
+                </div>
+            </div>
+            
+            <div class="question" id="q14" data-answer="a">
+                <div class="question-number">14</div>
+                <p>لتحريك الكائن لأسفل نستخدم:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q14" value="a">
+                        <span class="option-label">أ) تحرك -10 خطوات</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q14" value="b">
+                        <span class="option-label">ب) تحرك 10 خطوات</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q14" value="c">
+                        <span class="option-label">ج) أضف صوت</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: أ) تحرك -10 خطوات
+                </div>
+            </div>
+            
+            <div class="question" id="q15" data-answer="a">
+                <div class="question-number">15</div>
+                <p>عند الضغط على العلم الأخضر:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q15" value="a">
+                        <span class="option-label">أ) يبدأ المشروع</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q15" value="b">
+                        <span class="option-label">ب) يتم حذف الكائن</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q15" value="c">
+                        <span class="option-label">ج) تغيير اللغة</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: أ) يبدأ المشروع
+                </div>
+            </div>
+            
+            <div class="question" id="q16" data-answer="b">
+                <div class="question-number">16</div>
+                <p>إذا أردت تكرار أمر أكثر من مرة تستخدم:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q16" value="a">
+                        <span class="option-label">أ) الحركة</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q16" value="b">
+                        <span class="option-label">ب) التحكم</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q16" value="c">
+                        <span class="option-label">ج) الأصوات</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: ب) التحكم
+                </div>
+            </div>
+            
+            <div class="question" id="q17" data-answer="d">
+                <div class="question-number">17</div>
+                <p>الكائن داخل Scratch يمكن أن:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q17" value="a">
+                        <span class="option-label">أ) يتحرك</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q17" value="b">
+                        <span class="option-label">ب) يغير لونه</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q17" value="c">
+                        <span class="option-label">ج) يصدر صوت</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q17" value="d">
+                        <span class="option-label">د) جميع ما سبق</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: د) جميع ما سبق
+                </div>
+            </div>
+            
+            <div class="question" id="q18" data-answer="a">
+                <div class="question-number">18</div>
+                <p>الأمر "انتظر 1 ثانية" يوجد في بلوكات:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q18" value="a">
+                        <span class="option-label">أ) التحكم</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q18" value="b">
+                        <span class="option-label">ب) الحركة</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q18" value="c">
+                        <span class="option-label">ج) الخلفية</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: أ) التحكم
+                </div>
+            </div>
+            
+            <div class="question" id="q19" data-answer="a">
+                <div class="question-number">19</div>
+                <p>لتشغيل صوت داخل المشروع نذهب إلى:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q19" value="a">
+                        <span class="option-label">أ) الأصوات</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q19" value="b">
+                        <span class="option-label">ب) الحركة</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q19" value="c">
+                        <span class="option-label">ج) الخلفية</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: أ) الأصوات
+                </div>
+            </div>
+            
+            <div class="question" id="q20" data-answer="a">
+                <div class="question-number">20</div>
+                <p>إذا كان شكل الكائن يتغير ببطء فالحل هو:</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q20" value="a">
+                        <span class="option-label">أ) تقليل زمن الانتظار</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q20" value="b">
+                        <span class="option-label">ب) زيادة زمن الانتظار</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q20" value="c">
+                        <span class="option-label">ج) عدم استخدام أوامر الانتظار</span>
+                    </label>
+                </div>
+                <div class="correct-answer">
+                    <i class="fas fa-check-circle"></i> الإجابة الصحيحة: أ) تقليل زمن الانتظار
+                </div>
+            </div>
+</div>            
+                <button id="submit" class="btn btn-primary btn-lg btn-center" disabled>
+                <i class="fas fa-paper-plane"></i> سلم الإجابات
+            </button>
+            <div id="result"></div>
+            <div id="correction"></div>
+        </div>
+    </div>
+    <div id="celebration" class="celebration-effect" style="display: none;"></div>
+    <audio id="victorySound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3" preload="auto" muted></audio>
+    <script src="script.js"></script>
+</body>
+</html>
